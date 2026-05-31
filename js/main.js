@@ -7,7 +7,11 @@ const GameState = {
     currentQuestionIndex: 0,
     questions: [],
     correctAnswers: 0,
-    selectedAnswer: null,
+    // Пошаговый разбор текущего слова
+    step: 'gender',          // 'gender' | 'ending' | 'result'
+    chosenGender: null,
+    chosenEnding: null,
+    mistakeOnQuestion: false,
 };
 
 // Сколько вопросов в одной партии

@@ -1,47 +1,144 @@
 // ===== ИНТЕРФЕЙС =====
+// Пошаговый разбор: слово → выбор рода → выбор окончания → вывод о склонении.
 const UI = {
     init() {
-        // Кнопки ответа создаются динамически в renderQuestion
+        // Элементы создаются динамически на каждом шаге
     },
 
+    // --- ШАГ 1: показать слово и спросить род ---
     renderQuestion(q) {
-        const questionContainer = document.getElementById('question-container');
-        const optionsContainer = document.getElementById('options-container');
+        this.hideHint();
+        this.hideNext();
+        document.getElementById('feedback').className = 'feedback';
+        document.getElementById('feedback').textContent = '';
 
-        // Прячем подсказку от прошлого вопроса
-        document.getElementById('hint-box').classList.remove('visible');
-        document.getElementById('hint-box').textContent = '';
+        const word = document.getElementById('question-container');
+        word.innerHTML = `
+            <div class="word-card">
+                <div class="word-text">${q.text}</div>
+            </div>
+            <div class="step-question">Шаг 1. Какой это род?</div>
+            <div class="step-tip">Подставь слово: <b>он</b>, <b>она</b> или <b>оно</b>?</div>
+        `;
+        this.renderGenderStep();
+    },
 
-        // Показываем слово
-        questionContainer.innerHTML = `<div class="question-text">${q.text}</div>`;
-
-        // Три кнопки склонений
-        optionsContainer.innerHTML = '';
-        [1, 2, 3].forEach(decl => {
+    renderGenderStep() {
+        const box = document.getElementById('options-container');
+        box.innerHTML = '';
+        ['m', 'f', 'n'].forEach(g => {
+            const info = Genders[g];
             const btn = document.createElement('button');
-            btn.className = `option-btn decl-${decl}`;
-            btn.innerHTML = `<span class="opt-num">${decl}</span><span class="opt-text">склонение</span>`;
+            btn.className = `option-btn gender-${g}`;
+            btn.dataset.value = g;
+            btn.innerHTML = `<span class="opt-emoji">${info.emoji}</span><span class="opt-text">${info.label} род</span>`;
             btn.addEventListener('click', () => {
-                if (GameState.selectedAnswer !== null) return;
-                GameState.selectedAnswer = decl;
-                this.markAnswer(decl, q.answer);
-                Game.checkAnswer(decl);
+                if (GameState.step !== 'gender') return;
+                Game.chooseGender(g);
             });
-            optionsContainer.appendChild(btn);
+            box.appendChild(btn);
         });
     },
 
-    markAnswer(chosen, correct) {
-        const buttons = document.querySelectorAll('.option-btn');
-        buttons.forEach((btn, i) => {
-            const decl = i + 1;
-            btn.disabled = true;
-            if (decl === correct) {
-                btn.classList.add('correct-answer');
-            } else if (decl === chosen) {
-                btn.classList.add('wrong-answer');
-            }
+    // --- ШАГ 2: спросить окончание ---
+    renderEndingStep(q) {
+        this.hideHint();
+        // Помечаем выбранный род «галочкой» в слове-карточке
+        const word = document.getElementById('question-container');
+        const g = Genders[q.gender];
+        word.innerHTML = `
+            <div class="word-card">
+                <div class="word-text">${this.highlightEnding(q)}</div>
+            </div>
+            <div class="chosen-line">✅ ${g.emoji} ${g.label} род</div>
+            <div class="step-question">Шаг 2. Какое окончание?</div>
+            <div class="step-tip">Посмотри на <b>конец</b> слова.</div>
+        `;
+
+        const box = document.getElementById('options-container');
+        box.innerHTML = '';
+        ['a', 'oe', 'zero', 'soft'].forEach(e => {
+            const info = Endings[e];
+            const btn = document.createElement('button');
+            btn.className = `option-btn ending-btn`;
+            btn.dataset.value = e;
+            btn.innerHTML = `<span class="opt-text">${info.label}</span>`;
+            btn.addEventListener('click', () => {
+                if (GameState.step !== 'ending') return;
+                Game.chooseEnding(e);
+            });
+            box.appendChild(btn);
         });
+    },
+
+    // --- ШАГ 3: вывод о склонении ---
+    renderResultStep(q) {
+        this.hideHint();
+        const g = Genders[q.gender];
+        const e = Endings[q.ending];
+        const declColor = `decl-${q.answer}`;
+
+        const word = document.getElementById('question-container');
+        word.innerHTML = `
+            <div class="word-card ${declColor}-bg">
+                <div class="word-text">${this.highlightEnding(q)}</div>
+            </div>
+            <div class="result-chain">
+                <span class="chip">${g.emoji} ${g.short}</span>
+                <span class="plus">+</span>
+                <span class="chip">${e.label}</span>
+                <span class="arrow">→</span>
+                <span class="chip decl-chip ${declColor}">${q.answer}-е склонение</span>
+            </div>
+        `;
+
+        const box = document.getElementById('options-container');
+        box.innerHTML = `<div class="result-explain">🎯 ${this.capitalize(q.hint)}</div>`;
+
+        const feedback = document.getElementById('feedback');
+        feedback.textContent = GameState.mistakeOnQuestion ? '👍 Разобрались!' : '🌟 Отлично, без ошибок!';
+        feedback.className = 'feedback correct';
+
+        this.showNext();
+    },
+
+    // Подсветить окончание в слове (последняя буква, если есть окончание)
+    highlightEnding(q) {
+        if (q.ending === 'zero') {
+            // нулевое — показываем пустой квадрат после слова
+            return `${q.text}<span class="ending-box">▢</span>`;
+        }
+        const last = q.text.slice(-1);
+        const stem = q.text.slice(0, -1);
+        return `${stem}<span class="ending-mark">${last}</span>`;
+    },
+
+    // Мигнуть красным на неверной кнопке шага
+    flashWrong(step, value) {
+        const btn = document.querySelector(`#options-container .option-btn[data-value="${value}"]`);
+        if (!btn) return;
+        btn.classList.add('wrong-answer');
+        setTimeout(() => btn.classList.remove('wrong-answer'), 700);
+    },
+
+    showStepHint(text) {
+        const hintBox = document.getElementById('hint-box');
+        hintBox.textContent = '💡 ' + text;
+        hintBox.classList.add('visible');
+    },
+
+    hideHint() {
+        const hintBox = document.getElementById('hint-box');
+        hintBox.classList.remove('visible');
+        hintBox.textContent = '';
+    },
+
+    showNext() {
+        document.getElementById('next-btn').classList.add('visible');
+    },
+
+    hideNext() {
+        document.getElementById('next-btn').classList.remove('visible');
     },
 
     updateHUD() {
@@ -56,36 +153,12 @@ const UI = {
         document.getElementById('progress').textContent = `${current} / ${total}`;
     },
 
-    showFeedback(isCorrect, q) {
-        const feedback = document.getElementById('feedback');
-        if (isCorrect) {
-            feedback.textContent = '✅ Верно!';
-            feedback.className = 'feedback correct';
-        } else {
-            feedback.textContent = `❌ Правильно: ${q.answer}-е склонение`;
-            feedback.className = 'feedback wrong';
-        }
-        // При ошибке сразу показываем объяснение
-        if (!isCorrect) {
-            this.showHint(q);
-        }
-    },
-
-    showHint(q) {
-        const word = q || GameState.questions[GameState.currentQuestionIndex];
-        if (!word) return;
-        const hintBox = document.getElementById('hint-box');
-        hintBox.textContent = '💡 ' + word.hint;
-        hintBox.classList.add('visible');
-    },
-
     showResults() {
         showScreen('results');
         document.getElementById('final-score').textContent = GameState.score;
         document.getElementById('correct-count').textContent =
             `${GameState.correctAnswers} из ${GameState.questions.length}`;
 
-        // Лучший результат на этом уровне
         const best = Storage.updateBest(GameState.currentLevel, GameState.score);
         document.getElementById('best-score').textContent = best;
 
@@ -97,5 +170,9 @@ const UI = {
         const ratio = total > 0 ? GameState.correctAnswers / total : 0;
         const count = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : ratio > 0 ? 1 : 0;
         return '⭐'.repeat(count) + '☆'.repeat(3 - count);
+    },
+
+    capitalize(s) {
+        return s.charAt(0).toUpperCase() + s.slice(1);
     },
 };

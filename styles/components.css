@@ -262,6 +262,16 @@
     color: var(--color-primary);
 }
 
+.rules-intro {
+    background: #eef2fb;
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 16px;
+    text-align: center;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
 .rules-table {
     display: flex;
     flex-direction: column;

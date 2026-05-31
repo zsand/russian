@@ -1,4 +1,8 @@
 // ===== ЛОГИКА ИГРЫ =====
+// Пошаговый разбор: ребёнок сам определяет признаки, игра показывает вывод.
+//   Шаг 'gender'  — выбрать род
+//   Шаг 'ending'  — выбрать окончание
+//   Шаг 'result'  — игра показывает, какое это склонение и почему
 const Game = {
     init() {
         // Кнопки выбора уровня
@@ -22,17 +26,17 @@ const Game = {
             showScreen('start');
         });
 
-        // Подсказка во время игры
-        document.getElementById('hint-btn').addEventListener('click', () => {
-            UI.showHint();
-        });
-
         // Кнопки на экране результатов
         document.getElementById('replay-btn').addEventListener('click', () => {
             this.startLevel(GameState.currentLevel);
         });
         document.getElementById('menu-btn').addEventListener('click', () => {
             showScreen('start');
+        });
+
+        // Кнопка "Дальше" после вывода о склонении
+        document.getElementById('next-btn').addEventListener('click', () => {
+            this.nextQuestion();
         });
     },
 
@@ -55,36 +59,72 @@ const Game = {
             this.endGame();
             return;
         }
+        // Сброс пошагового состояния
+        GameState.step = 'gender';
+        GameState.chosenGender = null;
+        GameState.chosenEnding = null;
+        GameState.mistakeOnQuestion = false;
         UI.renderQuestion(q);
         UI.updateProgress();
-        GameState.selectedAnswer = null;
     },
 
-    checkAnswer(answer) {
+    // Ребёнок выбрал род
+    chooseGender(gender) {
         const q = GameState.questions[GameState.currentQuestionIndex];
-        const isCorrect = answer === q.answer;
-        if (isCorrect) {
-            GameState.score += 10;
-            GameState.correctAnswers++;
+        const correct = gender === q.gender;
+        if (correct) {
             AudioManager.playCorrect();
-            Animations.celebrate();
+            GameState.chosenGender = gender;
+            GameState.step = 'ending';
+            UI.renderEndingStep(q);
         } else {
-            GameState.lives--;
+            this.registerMistake();
             AudioManager.playWrong();
             Animations.shake();
+            UI.flashWrong('gender', gender);
+            UI.showStepHint(`Подумай ещё: «${q.text}» — какого рода? Подставь «он/она/оно».`);
         }
-        UI.updateHUD();
-        UI.showFeedback(isCorrect, q);
+    },
 
-        if (GameState.lives <= 0) {
-            setTimeout(() => this.endGame(), 1800);
-            return;
+    // Ребёнок выбрал окончание
+    chooseEnding(ending) {
+        const q = GameState.questions[GameState.currentQuestionIndex];
+        const correct = ending === q.ending;
+        if (correct) {
+            AudioManager.playCorrect();
+            GameState.chosenEnding = ending;
+            GameState.step = 'result';
+            // Очки даём только если вопрос пройден без ошибок
+            if (!GameState.mistakeOnQuestion) {
+                GameState.score += 10;
+            }
+            GameState.correctAnswers++;
+            UI.updateHUD();
+            Animations.celebrate();
+            UI.renderResultStep(q);
+        } else {
+            this.registerMistake();
+            AudioManager.playWrong();
+            Animations.shake();
+            UI.flashWrong('ending', ending);
+            UI.showStepHint(`Посмотри на конец слова «${q.text}». Какое окончание выделено?`);
         }
+    },
 
-        setTimeout(() => {
-            GameState.currentQuestionIndex++;
-            this.loadQuestion();
-        }, 1800);
+    registerMistake() {
+        if (!GameState.mistakeOnQuestion) {
+            GameState.mistakeOnQuestion = true;
+            GameState.lives--;
+            UI.updateHUD();
+            if (GameState.lives <= 0) {
+                setTimeout(() => this.endGame(), 1200);
+            }
+        }
+    },
+
+    nextQuestion() {
+        GameState.currentQuestionIndex++;
+        this.loadQuestion();
     },
 
     endGame() {
