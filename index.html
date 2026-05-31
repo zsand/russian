@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>📚 Три склонения</title>
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Экран старта -->
+        <div id="start-screen" class="screen active">
+            <h1 class="game-title">📚 Три склонения</h1>
+            <p class="game-subtitle">Определи склонение имени существительного</p>
+
+            <div class="level-select">
+                <h2>Выбери уровень:</h2>
+                <div class="level-buttons">
+                    <button class="level-btn" data-level="1">
+                        <span class="level-number">1</span>
+                        <span class="level-name">1-е склонение</span>
+                    </button>
+                    <button class="level-btn" data-level="2">
+                        <span class="level-number">2</span>
+                        <span class="level-name">2-е склонение</span>
+                    </button>
+                    <button class="level-btn" data-level="3">
+                        <span class="level-number">3</span>
+                        <span class="level-name">3-е склонение</span>
+                    </button>
+                    <button class="level-btn" data-level="4">
+                        <span class="level-number">🎲</span>
+                        <span class="level-name">Всё вперемешку</span>
+                    </button>
+                </div>
+            </div>
+
+            <button id="rules-btn" class="link-btn">❓ Как определить склонение?</button>
+        </div>
+
+        <!-- Экран правил -->
+        <div id="rules-screen" class="screen">
+            <div class="game-header">
+                <button id="rules-back-btn" class="icon-btn">⬅️</button>
+                <h2 class="rules-header">Три склонения</h2>
+                <span style="width: 32px;"></span>
+            </div>
+            <div class="rules-table">
+                <div class="rule-card decl-1">
+                    <div class="rule-card-title">1-е склонение</div>
+                    <div class="rule-card-text">Женский и мужской род<br>с окончанием <b>-а</b>, <b>-я</b></div>
+                    <div class="rule-card-examples">дяд<b>я</b>, пап<b>а</b>, поля́н<b>а</b>, земл<b>я</b></div>
+                </div>
+                <div class="rule-card decl-2">
+                    <div class="rule-card-title">2-е склонение</div>
+                    <div class="rule-card-text">Мужской род с нулевым окончанием<br>и средний род <b>-е</b>, <b>-о</b></div>
+                    <div class="rule-card-examples">конь, дом, со́лнц<b>е</b>, у́тр<b>о</b></div>
+                </div>
+                <div class="rule-card decl-3">
+                    <div class="rule-card-title">3-е склонение</div>
+                    <div class="rule-card-text">Женский род<br>с <b>ь</b> на конце</div>
+                    <div class="rule-card-examples">мышь, ночь, сире́нь, мать</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран игры -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <button id="back-btn" class="icon-btn">⬅️</button>
+                <div class="progress-container">
+                    <span id="progress" class="progress-value">1 / 10</span>
+                </div>
+                <div class="score-container">
+                    <span class="score-label">⭐</span>
+                    <span id="score" class="score-value">0</span>
+                </div>
+            </div>
+
+            <div class="lives-row">
+                <span id="lives" class="lives">❤️❤️❤️</span>
+                <button id="hint-btn" class="hint-btn">💡 Подсказка</button>
+            </div>
+
+            <div class="game-content">
+                <div id="question-container" class="question-container">
+                    <!-- Слово -->
+                </div>
+                <div id="options-container" class="options-container">
+                    <!-- Варианты ответа -->
+                </div>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+            <div class="hint-box" id="hint-box"></div>
+        </div>
+
+        <!-- Экран результатов -->
+        <div id="results-screen" class="screen">
+            <div class="results-content">
+                <h2 class="results-title">🎉 Молодец!</h2>
+                <div class="stars-container" id="stars-container"></div>
+                <div class="results-stats">
+                    <p>Очки: <span id="final-score">0</span></p>
+                    <p>Правильных ответов: <span id="correct-count">0</span></p>
+                    <p>Лучший результат: <span id="best-score">0</span></p>
+                </div>
+                <div class="results-buttons">
+                    <button id="replay-btn" class="primary-btn">🔄 Ещё раз</button>
+                    <button id="menu-btn" class="primary-btn">🏠 В меню</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>

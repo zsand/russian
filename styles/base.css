@@ -1,0 +1,55 @@
+/* ===== СБРОС И БАЗА ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primary: #6a4c93;
+    --color-secondary: #1982c4;
+    --color-success: #8ac926;
+    --color-danger: #ff595e;
+    --color-warning: #ffca3a;
+    --color-bg: #f0f4f8;
+    --color-text: #2b2d42;
+    --color-white: #ffffff;
+    /* Цвета склонений */
+    --decl-1: #ff595e;
+    --decl-2: #1982c4;
+    --decl-3: #8ac926;
+    --radius: 16px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --font: 'Comic Sans MS', 'Segoe UI', sans-serif;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 480px;
+    background: var(--color-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    position: relative;
+    min-height: 600px;
+}
+
+.screen {
+    display: none;
+    padding: 24px;
+}
+
+.screen.active {
+    display: block;
+}

@@ -1,0 +1,345 @@
+/* ===== КОМПОНЕНТЫ ===== */
+
+/* Заголовки */
+.game-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.game-subtitle {
+    text-align: center;
+    color: var(--color-secondary);
+    margin-bottom: 28px;
+}
+
+/* Выбор уровня */
+.level-select h2 {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.level-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.level-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border: 3px solid var(--color-primary);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font);
+}
+
+.level-btn:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+.level-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--color-warning);
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.level-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Ссылка-кнопка (правила) */
+.link-btn {
+    display: block;
+    margin: 24px auto 0;
+    background: none;
+    border: none;
+    color: var(--color-secondary);
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: var(--font);
+}
+
+/* HUD игры */
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.progress-value {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+.score-container {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.score-value {
+    color: var(--color-primary);
+}
+
+.lives-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.lives {
+    font-size: 1.1rem;
+}
+
+.hint-btn {
+    background: var(--color-warning);
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: var(--font);
+    font-weight: bold;
+}
+
+/* Слово-вопрос */
+.question-container {
+    text-align: center;
+    margin-bottom: 28px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.question-text {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+/* Варианты ответа */
+.options-container {
+    display: grid;
+    gap: 12px;
+}
+
+.option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    font-size: 1.2rem;
+    border: 3px solid var(--color-secondary);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font);
+}
+
+.option-btn .opt-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: var(--color-white);
+    font-weight: bold;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.option-btn.decl-1 { border-color: var(--decl-1); }
+.option-btn.decl-1 .opt-num { background: var(--decl-1); }
+.option-btn.decl-2 { border-color: var(--decl-2); }
+.option-btn.decl-2 .opt-num { background: var(--decl-2); }
+.option-btn.decl-3 { border-color: var(--decl-3); }
+.option-btn.decl-3 .opt-num { background: var(--decl-3); }
+
+.option-btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.option-btn:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+.option-btn.correct-answer {
+    background: var(--color-success);
+    border-color: var(--color-success);
+    color: var(--color-white);
+    opacity: 1;
+}
+
+.option-btn.correct-answer .opt-num {
+    background: var(--color-white);
+    color: var(--color-success);
+}
+
+.option-btn.wrong-answer {
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+    color: var(--color-white);
+    opacity: 1;
+}
+
+.option-btn.wrong-answer .opt-num {
+    background: var(--color-white);
+    color: var(--color-danger);
+}
+
+/* Обратная связь */
+.feedback {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-height: 32px;
+    margin-top: 16px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.feedback.correct {
+    color: var(--color-success);
+    opacity: 1;
+}
+
+.feedback.wrong {
+    color: var(--color-danger);
+    opacity: 1;
+}
+
+/* Окошко подсказки */
+.hint-box {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: #fff8e1;
+    border: 2px dashed var(--color-warning);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    text-align: center;
+    display: none;
+}
+
+.hint-box.visible {
+    display: block;
+}
+
+/* Экран правил */
+.rules-header {
+    font-size: 1.3rem;
+    color: var(--color-primary);
+}
+
+.rules-table {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rule-card {
+    border: 3px solid;
+    border-radius: var(--radius);
+    padding: 16px;
+}
+
+.rule-card.decl-1 { border-color: var(--decl-1); }
+.rule-card.decl-2 { border-color: var(--decl-2); }
+.rule-card.decl-3 { border-color: var(--decl-3); }
+
+.rule-card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.rule-card.decl-1 .rule-card-title { color: var(--decl-1); }
+.rule-card.decl-2 .rule-card-title { color: var(--decl-2); }
+.rule-card.decl-3 .rule-card-title { color: var(--decl-3); }
+
+.rule-card-text {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.rule-card-examples {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--color-text);
+}
+
+/* Результаты */
+.results-content {
+    text-align: center;
+    padding-top: 20px;
+}
+
+.results-title {
+    font-size: 2rem;
+    color: var(--color-primary);
+    margin-bottom: 24px;
+}
+
+.stars-container {
+    font-size: 3rem;
+    margin-bottom: 24px;
+}
+
+.results-stats {
+    font-size: 1.2rem;
+    margin-bottom: 32px;
+    line-height: 2;
+}
+
+.results-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.primary-btn {
+    padding: 16px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: var(--color-white);
+    cursor: pointer;
+    font-family: var(--font);
+}
+
+.primary-btn:hover {
+    opacity: 0.9;
+}
